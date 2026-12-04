@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Network security project by APU GOSWAMI, CSE 2026, Uttara University. Junior IT Executive at Sundarban Courier Service (Pvt.) Ltd."><title>A Secure IT Network Infrastructure with Improved Security Architecture</title>
+<style>
+:root{--bg:#eef3f6;--panel:#fff;--ink:#12263a;--mute:#5b6b7a;--line:#cfdae2;--acc:#0b6e8a;--accInk:#fff;--warn:#b4410c;--ok:#157347}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a24;--panel:#15252f;--ink:#e6eef3;--mute:#98aab8;--line:#27404f;--acc:#4cc2e0;--accInk:#08202a;--warn:#f08a5d;--ok:#5bd69a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+header b{font-size:15px}
+nav button,.btn{font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:6px;cursor:pointer}
+nav button[aria-pressed=true],.btn.p{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+.slide{display:none;min-height:420px}.slide.on{display:block}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:.2em 0 .4em;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3.5vw,32px);margin:0 0 .6em}
+.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:1fr 240px;gap:32px;align-items:center}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:4px solid var(--acc);background:var(--line)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.photo{max-width:200px;order:-1}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a{text-decoration:none;border:1px solid var(--acc);color:var(--acc);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.links a:first-child{background:var(--acc);color:var(--accInk)}
+.links a:hover{opacity:.85}
+.badge{display:inline-block;background:var(--acc);color:var(--accInk);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600;margin:0 6px 6px 0}
+.badge.o{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.topo{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.topo rect{fill:var(--panel);stroke:var(--acc);stroke-width:2}
+.topo rect.fw{stroke:var(--warn)}
+.topo text{fill:var(--ink);font-size:13px;font-family:inherit}
+.topo line{stroke:var(--acc);stroke-width:2;stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media(prefers-reduced-motion:reduce){.topo line{animation:none}}
+.byline{margin-top:28px;padding-left:14px;border-left:4px solid var(--acc)}
+.byline b{font-size:20px}
+.layers{display:grid;gap:8px;margin:10px 0}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);background:var(--panel);border-radius:6px;overflow:hidden}
+.layer span{background:var(--acc);color:var(--accInk);padding:10px 12px;font-weight:600}
+.layer p{margin:0;padding:10px 14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.tw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+.card h3{margin:0 0 6px;font-size:17px}
+ul{padding-left:20px;margin:.4em 0}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.dots{color:var(--mute);font-size:14px}
+input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:min(280px,100%)}
+.out td:first-child{font-weight:600;width:42%}
+label.chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.err{color:var(--warn)}
+#tools{display:none}
+@media(max-width:560px){.layer{grid-template-columns:1fr}}
+@media print{header,.ctl{display:none}.slide{display:block;page-break-after:always}#tools{display:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <b id="hdrTitle"></b>
+  <nav>
+    <button id="tabP" aria-pressed="true">Presentation</button>
+    <button id="tabT" aria-pressed="false">Tools</button>
+    <button id="fs">Full screen</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= PRESENTATION ================= -->
+<section id="deck">
+
+  <!-- Slide 1: Title -->
+  <article class="slide on">
+    <div class="hero">
+      <div>
+        <span class="badge" id="b1"></span><span class="badge o" id="b2"></span>
+        <h1 id="mainTitle"></h1>
+        <p class="mute">A layered, segmented and monitored network design for a courier and logistics business.</p>
+        <div class="byline">
+          <b id="authorName"></b><br>
+          <span id="authorRole"></span><br>
+          <span class="mute" id="authorGoal"></span>
+        </div>
+        <div class="links" id="heroLinks"></div>
+      </div>
+      <img class="photo" id="photo" alt="Portrait of APU GOSWAMI">
+    </div>
+  </article>
+
+  <!-- About -->
+  <article class="slide">
+    <h2>About me</h2>
+    <div class="grid">
+      <div class="card"><h3>Education</h3><p>B.Sc. in Computer Science and Engineering (CSE), Uttara University. Graduating 2026.</p></div>
+      <div class="card"><h3>Work</h3><p>Junior IT Executive at Sundarban Courier Service (Pvt.) Ltd. Supporting users, systems and network operations.</p></div>
+      <div class="card"><h3>Focus</h3><ul><li>Networking and routing</li><li>Network security</li><li>Troubleshooting and monitoring</li></ul></div>
+      <div class="card"><h3>Goal</h3><p>Become a Network Engineer and design secure, reliable networks for growing businesses.</p></div>
+    </div>
+    <div class="links"><a href="#" onclick="tab('t');return false">Try the live tools</a></div>
+  </article>
+
+  <!-- Topology -->
+  <article class="slide">
+    <h2>Proposed network topology</h2>
+    <svg class="topo" viewBox="0 0 760 330" role="img" aria-label="Internet to firewall to core switch to five network zones">
+      <line x1="120" y1="165" x2="160" y2="165"/><line x1="260" y1="165" x2="300" y2="165"/>
+      <line x1="400" y1="165" x2="470" y2="42"/><line x1="400" y1="165" x2="470" y2="102"/><line x1="400" y1="165" x2="470" y2="162"/><line x1="400" y1="165" x2="470" y2="222"/><line x1="400" y1="165" x2="470" y2="282"/>
+      <rect x="20" y="140" width="100" height="50" rx="8"/><text x="48" y="170">Internet</text>
+      <rect class="fw" x="160" y="140" width="100" height="50" rx="8"/><text x="176" y="170">Firewall / IPS</text>
+      <rect x="300" y="140" width="100" height="50" rx="8"/><text x="313" y="170">Core switch</text>
+      <rect x="470" y="20" width="270" height="44" rx="8"/><text x="486" y="47">VLAN 10 Management</text>
+      <rect x="470" y="80" width="270" height="44" rx="8"/><text x="486" y="107">VLAN 20 Staff / Office</text>
+      <rect x="470" y="140" width="270" height="44" rx="8"/><text x="486" y="167">VLAN 30 Servers</text>
+      <rect x="470" y="200" width="270" height="44" rx="8"/><text x="486" y="227">VLAN 40 DMZ (public apps)</text>
+      <rect x="470" y="260" width="270" height="44" rx="8"/><text x="486" y="287">VLAN 50 Guest Wi-Fi</text>
+    </svg>
+    <p class="mute">All traffic passes the firewall first, then the core switch applies VLAN and ACL rules between zones.</p>
+  </article>
+
+  <!-- Slide 2: Problem -->
+  <article class="slide">
+    <h2>Why a courier network needs strong security</h2>
+    <div class="grid">
+      <div class="card"><h3>Always online</h3><p>Booking, tracking, billing and delivery apps must stay available all day.</p></div>
+      <div class="card"><h3>Customer data</h3><p>Names, phone numbers, addresses and payment records must be protected.</p></div>
+      <div class="card"><h3>Many branches</h3><p>Head office, hubs, branches and mobile riders all connect to the same systems.</p></div>
+      <div class="card"><h3>Common threats</h3><p>Phishing, ransomware, weak passwords, open ports and unpatched devices.</p></div>
+    </div>
+  </article>
+
+  <!-- Slide 3: Architecture -->
+  <article class="slide">
+    <h2>Improved security architecture: defence in depth</h2>
+    <div class="layers">
+      <div class="layer"><span>Perimeter</span><p>Next-gen firewall, IPS, geo and port filtering, DDoS protection from the ISP.</p></div>
+      <div class="layer"><span>Network</span><p>VLAN segmentation, ACLs between zones, DMZ for public servers.</p></div>
+      <div class="layer"><span>Access</span><p>802.1X or port security, WPA3-Enterprise Wi-Fi, VPN with MFA for branches and remote staff.</p></div>
+      <div class="layer"><span>Endpoint</span><p>Antivirus or EDR, disk encryption, patch management, USB control.</p></div>
+      <div class="layer"><span>Application</span><p>HTTPS everywhere, role-based access, secure login, regular backups.</p></div>
+      <div class="layer"><span>Monitoring</span><p>Central logs (syslog), SNMP monitoring, alerts and incident response plan.</p></div>
+    </div>
+  </article>
+
+  <!-- Slide 4: Segmentation -->
+  <article class="slide">
+    <h2>Network segmentation plan (example)</h2>
+    <div class="tw"><table>
+      <tr><th>VLAN</th><th>Zone</th><th>Subnet</th><th>Policy</th></tr>
+      <tr><td>10</td><td>Management</td><td>10.10.10.0/24</td><td>Admins only, SSH and HTTPS</td></tr>
+      <tr><td>20</td><td>Staff / Office</td><td>10.10.20.0/24</td><td>Internet and internal apps</td></tr>
+      <tr><td>30</td><td>Servers</td><td>10.10.30.0/24</td><td>Only required ports from staff VLAN</td></tr>
+      <tr><td>40</td><td>DMZ</td><td>10.10.40.0/27</td><td>Public web and tracking, no access inward</td></tr>
+      <tr><td>50</td><td>Guest Wi-Fi</td><td>10.10.50.0/24</td><td>Internet only, client isolation</td></tr>
+      <tr><td>60</td><td>CCTV / IoT</td><td>10.10.60.0/24</td><td>No internet, recorder access only</td></tr>
+    </table></div>
+    <p class="mute">Edit these rows to match the real design. Use the Tools tab to verify each subnet.</p>
+  </article>
+
+  <!-- Slide 5: Controls -->
+  <article class="slide">
+    <h2>Threats and matching controls</h2>
+    <div class="tw"><table>
+      <tr><th>Threat</th><th>Control</th></tr>
+      <tr><td>Phishing and credential theft</td><td>MFA, email filtering, staff awareness training</td></tr>
+      <tr><td>Ransomware</td><td>Offline backups (3-2-1 rule), patching, EDR, least privilege</td></tr>
+      <tr><td>Unauthorised devices</td><td>Port security, 802.1X, DHCP snooping</td></tr>
+      <tr><td>Rogue or open Wi-Fi</td><td>WPA3, separate guest VLAN, wireless controller</td></tr>
+      <tr><td>Remote access abuse</td><td>IPsec or SSL VPN with MFA, geo restriction, logging</td></tr>
+      <tr><td>Device misconfiguration</td><td>Config backups, change approval, disable unused ports and services</td></tr>
+    </table></div>
+  </article>
+
+  <!-- Slide 6: Roadmap -->
+  <article class="slide">
+    <h2>Implementation roadmap</h2>
+    <div class="grid">
+      <div class="card"><h3>Phase 1: Assess</h3><ul><li>Asset inventory</li><li>Network diagram</li><li>Risk and gap review</li></ul></div>
+      <div class="card"><h3>Phase 2: Harden</h3><ul><li>Firewall rules cleanup</li><li>Patch and password policy</li><li>Backups tested</li></ul></div>
+      <div class="card"><h3>Phase 3: Segment</h3><ul><li>VLANs and ACLs</li><li>Guest and DMZ separation</li><li>VPN with MFA</li></ul></div>
+      <div class="card"><h3>Phase 4: Monitor</h3><ul><li>Central logging</li><li>Alerts and uptime dashboard</li><li>Quarterly review</li></ul></div>
+    </div>
+  </article>
+
+  <!-- Slide 7: Closing -->
+  <article class="slide">
+    <h2>Summary</h2>
+    <ul>
+      <li>Security works best in layers, not as a single device.</li>
+      <li>Segmentation limits damage when something goes wrong.</li>
+      <li>Monitoring and regular review keep the design effective.</li>
+    </ul>
+    <div class="byline"><b class="authorCopy"></b><br><span class="mute" id="contactLine"></span></div>
+    <div class="links" id="endLinks"></div>
+  </article>
+
+  <div class="ctl">
+    <button class="btn" id="prev">Previous</button>
+    <span class="dots" id="count"></span>
+    <button class="btn p" id="next">Next</button>
+  </div>
+</section>
+
+<!-- ================= TOOLS ================= -->
+<section id="tools">
+  <h2>Network security tools</h2>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3>Subnet calculator</h3>
+    <p class="mute">Enter an IPv4 address with prefix, for example 10.10.20.0/24</p>
+    <input type="text" id="cidr" value="10.10.20.0/24" aria-label="IPv4 CIDR">
+    <button class="btn p" id="calc">Calculate</button>
+    <p class="err" id="cerr"></p>
+    <table class="out" id="cout"></table>
+  </div>
+
+  <div class="card">
+    <h3>Security posture checklist</h3>
+    <div id="checks"></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <p><b id="score">0%</b> <span id="verdict" class="mute"></span></p>
+  </div>
+</section>
+</main>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const CONFIG = {
+  title:  "A Secure IT Network Infrastructure with Improved Security Architecture",
+  name:   "APU GOSWAMI",
+  role:   "Junior IT Executive, Sundarban Courier Service (Pvt.) Ltd.",
+  goal:   "CSE 2026, Uttara University. Career goal: Network Engineer",
+  org:    "Sundarban Courier Service",
+  photo:  "photo.jpg",                  // keep photo.jpg in the same folder as index.html
+  github:   "https://github.com/gosw866",
+  linkedin: "https://www.linkedin.com/in/apu-goswami-it/",
+  email:    "apug6546@gmail.com",
+  company:  "https://www.sundarbancourierltd.com/"
+};
+const CHECKLIST = [
+  "Firewall is enabled and default-deny rules are used",
+  "Network is divided into VLANs / zones",
+  "Guest Wi-Fi is separated from the office network",
+  "Admin access uses SSH/HTTPS only, with strong passwords",
+  "MFA is enabled for VPN and email",
+  "Switch and router firmware are up to date",
+  "Unused switch ports and services are disabled",
+  "Backups follow the 3-2-1 rule and are tested",
+  "Logs are collected centrally and reviewed",
+  "Staff receive phishing awareness training",
+  "Antivirus or EDR is installed on all computers",
+  "A written incident response plan exists"
+];
+
+/* ===== PAGE TEXT ===== */
+const $ = id => document.getElementById(id);
+document.title = CONFIG.title;
+$("hdrTitle").textContent = CONFIG.name + " | Network Security Project";
+$("mainTitle").textContent = CONFIG.title;
+$("authorName").textContent = CONFIG.name;
+$("authorRole").textContent = CONFIG.role;
+$("authorGoal").textContent = CONFIG.goal;
+$("photo").onerror = function(){ this.style.display = "none"; };
+$("photo").src = CONFIG.photo;
+document.querySelector(".authorCopy").textContent = CONFIG.name;
+$("contactLine").textContent = CONFIG.email;
+$("b1").textContent = "CSE 2026"; $("b2").textContent = "Uttara University";
+const LINKS = [["LinkedIn",CONFIG.linkedin],["GitHub",CONFIG.github],["Email","mailto:"+CONFIG.email],["Sundarban Courier",CONFIG.company]];
+["heroLinks","endLinks"].forEach(id=>{ $(id).innerHTML = LINKS.map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join(""); });
+
+/* ===== SLIDES ===== */
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+function show(n){
+  cur = Math.max(0, Math.min(slides.length-1, n));
+  slides.forEach((s,i)=>s.classList.toggle("on", i===cur));
+  $("count").textContent = (cur+1) + " / " + slides.length;
+  $("prev").disabled = cur===0; $("next").disabled = cur===slides.length-1;
+}
+$("prev").onclick = ()=>show(cur-1);
+$("next").onclick = ()=>show(cur+1);
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName==="INPUT") return;
+  if(e.key==="ArrowRight"||e.key===" ") show(cur+1);
+  if(e.key==="ArrowLeft") show(cur-1);
+});
+show(0);
+
+/* ===== TABS ===== */
+function tab(t){
+  $("deck").style.display = t==="p" ? "block" : "none";
+  $("tools").style.display = t==="t" ? "block" : "none";
+  $("tabP").setAttribute("aria-pressed", t==="p");
+  $("tabT").setAttribute("aria-pressed", t==="t");
+}
+$("tabP").onclick = ()=>tab("p");
+$("tabT").onclick = ()=>tab("t");
+$("fs").onclick = ()=>{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); };
+
+/* ===== SUBNET CALCULATOR ===== */
+const toInt = a => a.reduce((x,o)=>(x*256+o),0)>>>0;
+const toIp  = n => [n>>>24, (n>>>16)&255, (n>>>8)&255, n&255].join(".");
+function calc(){
+  const err = $("cerr"), out = $("cout"); err.textContent = ""; out.innerHTML = "";
+  const m = $("cidr").value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+  if(!m){ err.textContent = "Use the format 192.168.1.0/24"; return; }
+  const oct = m.slice(1,5).map(Number), p = Number(m[5]);
+  if(oct.some(o=>o>255) || p>32){ err.textContent = "Octets must be 0-255 and prefix 0-32."; return; }
+  const mask = p===0 ? 0 : (0xFFFFFFFF << (32-p))>>>0;
+  const ip = toInt(oct), net = (ip & mask)>>>0, bc = (net | ~mask)>>>0;
+  const total = Math.pow(2, 32-p);
+  const hosts = p>=31 ? (p===32?1:2) : total-2;
+  const first = p>=31 ? net : net+1, last = p>=31 ? bc : bc-1;
+  const rows = [["Network address",toIp(net)],["Subnet mask",toIp(mask)],["Wildcard mask",toIp(~mask>>>0)],
+    ["Broadcast address",toIp(bc)],["First usable host",toIp(first)],["Last usable host",toIp(last)],
+    ["Usable hosts",hosts.toLocaleString()],["Total addresses",total.toLocaleString()]];
+  out.innerHTML = rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("");
+}
+$("calc").onclick = calc;
+$("cidr").addEventListener("keydown", e=>{ if(e.key==="Enter") calc(); });
+calc();
+
+/* ===== CHECKLIST ===== */
+const box = $("checks");
+CHECKLIST.forEach((t,i)=>{
+  const l = document.createElement("label"); l.className = "chk";
+  l.innerHTML = '<input type="checkbox" data-i="'+i+'"><span></span>';
+  l.querySelector("span").textContent = t;
+  box.appendChild(l);
+});
+function score(){
+  const done = box.querySelectorAll("input:checked").length, pct = Math.round(done/CHECKLIST.length*100);
+  $("score").textContent = pct + "%"; $("barFill").style.width = pct + "%";
+  $("verdict").textContent = pct>=80 ? "Strong posture" : pct>=50 ? "Moderate: close the remaining gaps" : "Weak: start with firewall, backups and MFA";
+}
+box.addEventListener("change", score); score();
+</script>
+</body>
+</html>
